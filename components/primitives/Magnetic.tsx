@@ -1,6 +1,6 @@
 "use client";
 
-import { motion, useMotionValue, useSpring } from "motion/react";
+import { motion, useMotionValue, useSpring, type HTMLMotionProps } from "motion/react";
 import { useRef } from "react";
 
 /**
@@ -46,11 +46,10 @@ export function Magnetic({
 
   // Tag forward
   const MotionTag = motion.create(Tag as React.ElementType) as React.ComponentType<
-    React.HTMLAttributes<HTMLElement> & {
-      ref?: React.Ref<HTMLElement>;
+    HTMLMotionProps<"div"> & {
+      ref?: React.Ref<HTMLDivElement>;
       "data-cursor"?: string;
       "data-cursor-label"?: string;
-      className?: string;
     }
   >;
 

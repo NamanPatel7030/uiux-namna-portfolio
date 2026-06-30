@@ -7,12 +7,12 @@ import { useRef } from "react";
  * Reveal text on scroll. Each word (or character, when `chars` is true)
  * springs up from beneath a clip mask with a stagger.
  */
-export function TextReveal({
+export function TextReveal<T extends keyof HTMLElementTagNameMap = "span">({
   children,
   className = "",
   delay = 0,
   stagger = 0.04,
-  as: Tag = "span",
+  as,
   once = true,
   mode = "words", // "words" | "chars" | "lines"
 }: {
@@ -20,11 +20,12 @@ export function TextReveal({
   className?: string;
   delay?: number;
   stagger?: number;
-  as?: keyof React.JSX.IntrinsicElements;
+  as?: T;
   once?: boolean;
   mode?: "words" | "chars" | "lines";
 }) {
-  const ref = useRef<HTMLSpanElement>(null);
+  const Tag = (as ?? "span") as React.ElementType;
+  const ref = useRef<HTMLElement>(null);
   const inView = useInView(ref, { once, margin: "-12% 0px -10% 0px" });
 
   const items =
@@ -35,7 +36,7 @@ export function TextReveal({
       : children.split(" ");
 
   return (
-    <Tag ref={ref as React.Ref<HTMLSpanElement>} className={className}>
+    <Tag ref={ref as React.Ref<unknown>} className={className}>
       {items.map((item, i) => (
         <span key={i} className="reveal-mask align-baseline">
           <motion.span
@@ -49,7 +50,7 @@ export function TextReveal({
             style={{ display: "inline-block" }}
           >
             {item}
-            {mode === "words" && i < items.length - 1 ? " " : ""}
+            {mode === "words" && i < items.length - 1 ? " " : ""}
           </motion.span>
         </span>
       ))}
